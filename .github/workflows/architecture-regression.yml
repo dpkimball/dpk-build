@@ -1,0 +1,18 @@
+name: Architecture regression
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  architecture-regression:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    uses: dpkimball/dpk-ci/.github/workflows/architecture-regression.yml@master
+    with:
+      name: dpk-build
+      mode: report
